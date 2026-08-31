@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Custom utilities */
+@layer components {
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500;
+  }
+}
+
+:root {
+  --dark-900: #071018;
+  --dark-800: #0b1216;
+  --dark-700: #0f1a1f;
+  --accent-1: #7c3aed;
+}
+
+/* utility aliases for tailwind usage */
+.bg-dark-900 {
+  background-color: var(--dark-900);
+}
+.bg-dark-800 {
+  background-color: var(--dark-800);
+}
+.border-dark-700 {
+  border-color: var(--dark-700);
+}
+.text-slate-400 {
+  color: #9aa4b2;
+}
+.border-gradient {
+  border-image: linear-gradient(90deg, #08324b, #4b0f6f) 1;
+}
+
+/* Dark scrollbar */
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+}
