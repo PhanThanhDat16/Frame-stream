@@ -1,56 +1,88 @@
 // Application constants
-export const APP_NAME = 'Frame Stream Chat';
-export const APP_VERSION = '1.0.0';
+export const APP_NAME = 'BYN Stream Frame';
+export const APP_VERSION = '3.0.0';
 
-// API endpoints
-export const API_ENDPOINTS = {
-  CHATS: '/api/chats',
-  MESSAGES: '/api/messages',
-  USERS: '/api/users',
-  AUTH: '/api/auth',
+// Kích thước gốc của frame overlay (OBS Browser Source)
+export const FRAME = {
+  WIDTH: 1920,
+  HEIGHT: 1080,
+  ASPECT: '16 / 9',
 };
 
-// Message types
-export const MESSAGE_TYPES = {
-  TEXT: 'text',
-  IMAGE: 'image',
-  VIDEO: 'video',
-  FILE: 'file',
-  SYSTEM: 'system',
+// Neon palette — dùng lại trong tailwind.config.js
+export const NEON = {
+  CYAN: '#00F0FF',
+  VIOLET: '#9D00FF',
+  ORANGE: '#FF7A00',
+  GREEN: '#00FF88',
+  LIME: '#C8FF00',
+  PINK: '#FF4D9E',
 };
 
-// Chat types
-export const CHAT_TYPES = {
-  DIRECT: 'direct',
-  GROUP: 'group',
-  CHANNEL: 'channel',
+// Thông tin kênh
+export const CHANNEL = {
+  NAME: 'BYN',
+  KICKER: 'WELCOME TO',
+  TAGLINE: 'Newbie Live',
+  FACE: '/byn-face.png',
+  ART: '/byn-art.jpg',
 };
 
-// User status
-export const USER_STATUS = {
-  ONLINE: 'online',
-  OFFLINE: 'offline',
-  AWAY: 'away',
-  BUSY: 'busy',
+// Social hiển thị trên bottom bar
+export const SOCIALS = [
+  { id: 'facebook', label: 'Phan Dat', color: '#1877F2' },
+  { id: 'instagram', label: 'Phan Dat', color: '#E1306C' },
+  { id: 'youtube', label: 'Byn', color: '#FF0000' },
+];
+
+// Thông tin donate góc phải bottom bar
+export const DONATE = {
+  BANK: 'VPBank',
+  ACCOUNT_NAME: 'BYN',
+  QR: '/byn-qr.png',
+  BADGES: ['VietQR', 'NAPAS 24/7'],
 };
 
-// Notification types
-export const NOTIFICATION_TYPES = {
-  SUCCESS: 'success',
-  ERROR: 'error',
-  WARNING: 'warning',
-  INFO: 'info',
+// Dòng cảnh báo chạy trên cùng frame
+export const NOTICE =
+  '18+ • NỘI DUNG DÀNH CHO NGƯỜI TRÊN 18 TUỔI • STREAM CÓ THỂ CÓ NGÔN NGỮ KHÔNG PHÙ HỢP VỚI TRẺ NHỎ • CẢM ƠN MỌI NGƯỜI ĐÃ GHÉ QUA ♥ • CHÚC ANH EM XEM STREAM VUI VẺ';
+
+// Icon neon 3D người dùng cung cấp (đặt trong public/)
+export const ICONS = {
+  CHAT: '/icon_chat.png',
+  DONATE: '/icon_donate.png',
+  GAMEPAD: '/icon_gamepad_final.png',
+  HEADPHONE: '/icon_headphone.png',
+  KEYBOARD: '/icon_keyboard.png',
+  LIVE: '/icon_live.png',
+  // Icon trang trí treo quanh khung live
+  DEN_ONG_SAO: '/icon_den_ong_sao.png',
+  DEN_LONG: '/icon_den_long.png',
+  DRAGON: '/icon_dragon_chibi.png',
+  MAY_BAY: '/icon_may_bay.png',
+  MAT_TRANG: '/icon_mat_trang.png',
 };
 
-// Pagination
-export const PAGINATION = {
-  DEFAULT_PAGE_SIZE: 20,
-  MAX_PAGE_SIZE: 100,
-};
+// Tag hiển thị dưới bottom bar, mỗi tag kèm một icon neon
+export const TECH_TAGS = [
+  { icon: ICONS.GAMEPAD, label: 'PC Gaming' },
+  { icon: ICONS.KEYBOARD, label: 'Rank Challenge' },
+  { icon: ICONS.HEADPHONE, label: '144FPS' },
+];
 
-// Timeout values (in ms)
-export const TIMEOUTS = {
-  SHORT: 3000,
-  MEDIUM: 5000,
-  LONG: 10000,
+// Nhãn trên tab gắn vào cạnh dưới khung live.
+// Để chung chung vì stream nhiều game khác nhau, không cố định một tên game.
+export const STAGE_TAG = 'GAME ON';
+
+// Câu thoại của mascot ở bottom bar
+export const MASCOT_LINE = 'vào game thôi anh em ơi!';
+
+// Số người xem hiển thị trong chatbox
+export const VIEWER_COUNT = 128;
+
+// Badge của người chat
+export const CHAT_BADGES = {
+  MOD: 'MOD',
+  VIP: 'VIP',
+  SUB: 'SUB',
 };
