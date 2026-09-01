@@ -2,71 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Keyframes cũng được khai báo trong tailwind.config.js (animate-marquee / animate-blink).
- * Giữ ở đây để chạy được cả khi dùng arbitrary animation utilities.
- */
-@keyframes marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-33.333%);
-  }
-}
+/* ==========================================================================
+ * "Arcade Ember" — hệ vật liệu của frame
+ *
+ * Frame mô phỏng một cái thùng máy arcade sơn thật, không phải một bảng điều
+ * khiển phát sáng. Bốn nguyên tắc chi phối toàn bộ file này:
+ *
+ *   1. VẬT LIỆU thay vì ánh sáng — hạt nhiễu, vát cạnh, đinh tán, bóng đổ
+ *      cứng. Bề mặt phản ứng với ánh sáng chứ không tự phát sáng.
+ *   2. MỘT nguồn sáng duy nhất từ trên xuống — mọi cạnh vát sáng ở trên, tối
+ *      ở dưới. Nhất quán tuyệt đối, không ngoại lệ.
+ *   3. Bảng màu hẹp: nền petrol tối (analogous), men sứ bone, MỘT màu nhấn
+ *      nóng (ember) + vàng kim (gold) cho tiền và hạng.
+ *   4. Chỉ đúng một thứ được phép phát sáng: đèn ON AIR. Đó là điểm nhìn.
+ *
+ * Đọc DESIGN.md trước khi thêm màu hoặc thêm hiệu ứng sáng.
+ * ========================================================================== */
 
-@keyframes blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* Ống neon quanh stage thở nhẹ cho có sức sống */
-@keyframes neonBreathe {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Nhân vật đứng góc stage nhún lên xuống */
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/*
- * Kích thước các vùng trong frame — khai báo một chỗ để stage / chatbox /
- * bottom bar / terminal pill không bị lệch nhau khi đổi số.
- */
 :root {
-  --fr-gutter: 16px;
-  --fr-chat-w: 420px;
-  --fr-chat-top: 178px;
-  --fr-bottombar: 112px;
-  --fr-chatbox-h: 545px;
-  --fr-notice: 34px;
-  --fr-topbar: 52px;
+  /* --- Hình học của frame. Đổi ở đây, mọi vùng tự ăn theo. --- */
+  --ae-gutter: 16px;
+  --ae-rail-w: 470px;
+  --ae-deck: 112px;
+  --ae-notice: 34px;
+  --ae-topbar: 52px;
+  --ae-chatwell-h: 545px;
 
-  /* Cạnh trên của stage nằm dưới cả notice bar lẫn donate bar */
-  --fr-stage-top: calc(var(--fr-notice) + var(--fr-topbar) + 14px);
-  /* Cạnh phải của stage phải chừa đủ chỗ cho chatbox + 2 khoảng gutter */
-  --fr-stage-right: calc(var(--fr-chat-w) + var(--fr-gutter) * 2);
-  /* Pill "npm run dev" nằm ngay trên bottom bar */
-  --fr-pill-bottom: calc(var(--fr-bottombar) + 18px);
+  --ae-stage-top: calc(var(--ae-notice) + var(--ae-topbar) + 14px);
+  --ae-stage-right: calc(var(--ae-rail-w) + var(--ae-gutter) * 2);
+
+  /* Độ dày bezel bao quanh khung hình — đủ chỗ cho đinh tán + chữ khắc dọc */
+  --ae-bezel: 15px;
+
+  /* Bán kính: ngoài mềm, trong gắt. Màn hình thật bao giờ cũng bo trong nhỏ
+     hơn vỏ ngoài — bo đều một giá trị làm nó ra dáng "app" chứ không ra "máy" */
+  --ae-r-out: 13px;
+  --ae-r-in: 5px;
 }
 
 @layer base {
@@ -83,73 +54,226 @@
   }
 
   body {
-    @apply bg-frame-page text-white antialiased;
+    @apply bg-cab-950 text-bone-200 antialiased;
   }
 }
 
-@layer components {
-  /* Chip viền mảnh dùng ở caption strip và hàng tag dưới bottom bar */
-  .frame-chip {
-    @apply rounded border border-white/10 px-2 py-1;
-  }
-
-  /* Thẻ ghi chú dưới frame */
-  .frame-note {
-    @apply rounded-lg border border-white/10 bg-white/[0.03] p-3;
-  }
-
-  .frame-note-label {
-    @apply mb-1 font-mono text-[10px] tracking-[0.2em] text-white/40;
-  }
-
-  .frame-note-body {
-    @apply text-[12px] leading-relaxed text-white/70;
-  }
-
-  /* Chữ kiểu biển hiệu neon — dùng cho wordmark BYN */
-  .neon-text {
-    color: #eaffff;
-    text-shadow:
-      0 0 2px #fff,
-      0 0 8px rgba(0, 240, 255, 0.9),
-      0 0 20px rgba(0, 240, 255, 0.75),
-      0 0 42px rgba(0, 240, 255, 0.45),
-      0 0 70px rgba(157, 0, 255, 0.35);
-  }
-
-  /* Ống neon: viền sáng + hắt sáng cả trong lẫn ngoài */
-  .neon-tube {
-    box-shadow:
-      0 0 0 1px rgba(0, 240, 255, 0.55),
-      0 0 14px rgba(0, 240, 255, 0.4),
-      0 0 44px rgba(0, 240, 255, 0.18),
-      inset 0 0 22px rgba(0, 240, 255, 0.12);
-  }
-
-  .neon-tube-violet {
-    box-shadow:
-      0 0 0 1px rgba(157, 0, 255, 0.5),
-      0 0 14px rgba(157, 0, 255, 0.38),
-      0 0 40px rgba(157, 0, 255, 0.16),
-      inset 0 0 22px rgba(157, 0, 255, 0.1);
-  }
+/* --------------------------------------------------------------------------
+ * Mặt tủ — nền của toàn bộ frame
+ * Một nguồn sáng lạnh hắt từ trên-trái, một vệt ấm rất mờ ở dưới-phải để hai
+ * nửa canvas không cùng nhiệt độ màu. Cường độ đều dưới 8%: đủ để mắt thấy
+ * chiều sâu, không đủ để thành "quầng neon".
+ * ------------------------------------------------------------------------ */
+.ae-face {
+  background-color: #0e1b1e;
+  background-image:
+    radial-gradient(1250px 640px at 20% -10%, rgba(178, 216, 216, 0.075), transparent 62%),
+    radial-gradient(900px 720px at 104% 112%, rgba(228, 87, 46, 0.055), transparent 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.28) 100%);
 }
 
-/* Scrollbar tối, mảnh — khớp với nền frame */
-::-webkit-scrollbar {
+/* Tối 4 góc — thủ pháp cơ bản của mọi bản dựng có người art-direct */
+.ae-vignette {
+  box-shadow: inset 0 0 190px 64px rgba(4, 10, 11, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+ * Hạt nhiễu phim. Đây là chi tiết đổi cảm giác nhiều nhất so với công sức bỏ
+ * ra: bề mặt phẳng tuyệt đối là dấu hiệu render máy, có hạt là dấu hiệu in ấn.
+ * Phần tử áp class này phải có position khác static.
+ * ------------------------------------------------------------------------ */
+.ae-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Vân chải kim loại — dùng cho các panel lớn */
+.ae-brushed {
+  background-image: repeating-linear-gradient(
+    102deg,
+    rgba(255, 255, 255, 0.5) 0 1px,
+    transparent 1px 7px
+  );
+}
+
+/* Lưới tram in — dùng cho thanh deck, cho ra chất giấy in lụa */
+.ae-halftone {
+  background-image: radial-gradient(rgba(244, 239, 228, 0.55) 0.75px, transparent 0.85px);
+  background-size: 4px 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * Panel nổi — sáng ở cạnh trên, tối ở cạnh dưới, đổ bóng xuống dưới.
+ * ------------------------------------------------------------------------ */
+.ae-panel {
+  background-image: linear-gradient(180deg, #173036 0%, #122428 46%, #0e1b1e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 232, 236, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+    0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+/* Bezel: khối kim loại dày, sáng hơn panel một bậc */
+.ae-bezel {
+  background-image: linear-gradient(168deg, #1f3b41 0%, #16292e 42%, #102024 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 232, 236, 0.16),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.55),
+    0 14px 34px rgba(0, 0, 0, 0.5),
+    0 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Hốc lõm — dùng cho lòng khung hình và ô chat. Ngược sáng với panel: tối ở
+   trên, có một vệt sáng mảnh ở cạnh dưới, đúng như một hốc khoét thật. */
+.ae-recess {
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.9),
+    inset 0 -1px 0 rgba(212, 232, 236, 0.07),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+ * Biển men sứ — nhãn quan trọng dùng nền sáng chữ tối, ngược hoàn toàn với
+ * phần còn lại của frame. Đây là cách tạo thứ bậc mà không cần thêm màu.
+ * Bóng `0 2px 0` không blur cho ra cạnh dày của tấm men dập.
+ * ------------------------------------------------------------------------ */
+.ae-plate {
+  background-image: linear-gradient(178deg, #fbf7ee 0%, #f1eadc 55%, #ded6c6 100%);
+  color: #0f1b1d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.16),
+    0 2px 0 rgba(5, 12, 13, 0.6),
+    0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+.ae-plate-ember {
+  background-image: linear-gradient(178deg, #f2794f 0%, #e4572e 55%, #be4020 100%);
+  color: #fbf7ee;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    0 2px 0 rgba(5, 12, 13, 0.6),
+    0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+.ae-plate-dark {
+  background-image: linear-gradient(178deg, #1c363c 0%, #142529 60%, #0d1a1d 100%);
+  color: #ded6c6;
+  box-shadow:
+    inset 0 1px 0 rgba(212, 232, 236, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 2px 0 rgba(5, 12, 13, 0.5),
+    0 6px 14px rgba(0, 0, 0, 0.38);
+}
+
+/* --------------------------------------------------------------------------
+ * Đinh tán. Chi tiết phần cứng nhỏ nhưng là thứ nói với mắt "cái này được lắp
+ * ráp", chứ không phải "cái này được vẽ ra".
+ * ------------------------------------------------------------------------ */
+.ae-rivet {
+  position: relative;
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 34% 28%, #52737a 0%, #26464c 44%, #0b1618 100%);
+  box-shadow:
+    0 1px 0 rgba(212, 232, 236, 0.15),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.75);
+}
+
+.ae-rivet::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58%;
+  height: 1px;
+  transform: translate(-50%, -50%) rotate(-28deg);
+  background: rgba(5, 12, 13, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+ * Chữ
+ * Nhãn dùng Barlow Condensed hoa, giãn chữ CHẶT (0.05em). Chữ condensed mà
+ * giãn rộng là thói quen của máy — chữ hẹp thì phải bó lại mới đúng.
+ * ------------------------------------------------------------------------ */
+.ae-label {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ae-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Chữ khắc chìm trên kim loại — nổi lên nhờ bóng 1px chứ không nhờ phát sáng */
+.ae-etched {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Chữ dập nổi trên biển men */
+.ae-embossed {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+ * Đèn ON AIR — thứ DUY NHẤT trong frame được phép phát sáng.
+ * Một điểm sáng thì mắt biết nhìn vào đâu; sáng khắp nơi thì không.
+ * ------------------------------------------------------------------------ */
+.ae-lamp {
+  color: #ffdccb;
+  text-shadow:
+    0 0 1px rgba(255, 214, 194, 0.95),
+    0 0 9px rgba(228, 87, 46, 0.8),
+    0 0 24px rgba(228, 87, 46, 0.4);
+}
+
+.ae-lamp-well {
+  background-image: radial-gradient(120% 150% at 50% 0%, rgba(228, 87, 46, 0.3), transparent 70%);
+  box-shadow:
+    inset 0 0 16px rgba(228, 87, 46, 0.22),
+    inset 0 1px 0 rgba(255, 210, 190, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+ * Ảnh nghệ thuật cột phải — kéo về cùng nhiệt độ màu với frame.
+ * Ảnh nguyên bản rực rỡ đặt cạnh palette hẹp sẽ lộ ra là "ảnh dán vào"; hạ bão
+ * hoà + phủ một lớp petrol blend `color` là cách để nó thuộc về bản dựng.
+ * ------------------------------------------------------------------------ */
+.ae-art {
+  filter: saturate(0.82) contrast(1.08) brightness(0.86);
+}
+
+.ae-art-tint {
+  background-color: #143034;
+  mix-blend-mode: color;
+  opacity: 0.26;
+}
+
+/* Bóng đổ ấm cho sticker/nhân vật — vật thể chặn sáng, không tự phát sáng */
+.ae-drop {
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.55)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+}
+
+/* Thanh cuộn hợp tông */
+.ae-scope ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.02);
+.ae-scope ::-webkit-scrollbar-track {
+  background: rgba(244, 239, 228, 0.03);
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+.ae-scope ::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 228, 0.14);
   border-radius: 6px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.18);
 }

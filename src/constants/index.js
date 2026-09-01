@@ -1,22 +1,12 @@
 // Application constants
 export const APP_NAME = 'BYN Stream Frame';
-export const APP_VERSION = '3.0.0';
+export const APP_VERSION = '4.0.0';
 
 // Kích thước gốc của frame overlay (OBS Browser Source)
 export const FRAME = {
   WIDTH: 1920,
   HEIGHT: 1080,
   ASPECT: '16 / 9',
-};
-
-// Neon palette — dùng lại trong tailwind.config.js
-export const NEON = {
-  CYAN: '#00F0FF',
-  VIOLET: '#9D00FF',
-  ORANGE: '#FF7A00',
-  GREEN: '#00FF88',
-  LIME: '#C8FF00',
-  PINK: '#FF4D9E',
 };
 
 // Thông tin kênh
@@ -28,14 +18,14 @@ export const CHANNEL = {
   ART: '/byn-art.jpg',
 };
 
-// Social hiển thị trên bottom bar
+// Social hiển thị trên thanh deck
 export const SOCIALS = [
   { id: 'facebook', label: 'Phan Dat', color: '#1877F2' },
   { id: 'instagram', label: 'Phan Dat', color: '#E1306C' },
   { id: 'youtube', label: 'Byn', color: '#FF0000' },
 ];
 
-// Thông tin donate góc phải bottom bar
+// Khối donate góc phải thanh deck
 export const DONATE = {
   BANK: 'VPBank',
   ACCOUNT_NAME: 'BYN',
@@ -43,46 +33,73 @@ export const DONATE = {
   BADGES: ['VietQR', 'NAPAS 24/7'],
 };
 
+// Chú thích nhỏ dưới khối donate
+export const DONATE_NOTE = 'Quét mã để ủng hộ stream';
+
 // Dòng cảnh báo chạy trên cùng frame
 export const NOTICE =
   '18+ • NỘI DUNG DÀNH CHO NGƯỜI TRÊN 18 TUỔI • STREAM CÓ THỂ CÓ NGÔN NGỮ KHÔNG PHÙ HỢP VỚI TRẺ NHỎ • CẢM ƠN MỌI NGƯỜI ĐÃ GHÉ QUA ♥ • CHÚC ANH EM XEM STREAM VUI VẺ';
 
-// Icon neon 3D người dùng cung cấp (đặt trong public/)
+// Số người xem hiển thị trên header chatbox
+export const VIEWER_COUNT = 128;
+
+// Câu thoại của mascot ở thanh deck
+export const MASCOT_LINE = 'Drop a follow for more!';
+
+// Nhãn tab men treo dưới cạnh trên khung hình
+export const STAGE_PLATE = 'GAME ON';
+
+// Đèn góc trên-trái khung hình
+export const ON_AIR = 'ON AIR';
+
+/*
+ * Chữ khắc dọc trên thanh bezel trái.
+ * Máy móc thật luôn có một dòng số hiệu in ở rìa vỏ — chi tiết vô nghĩa về mặt
+ * thông tin nhưng là thứ mắt dùng để kết luận "cái này có thật".
+ */
+export const BEZEL_STAMP = 'BYN ARCADE · MDL-1920 · MADE IN VN';
+
+// Ba chip thông số dưới thanh deck. `key` trỏ tới ký hiệu vẽ nét trong Hardware.jsx
+export const SPEC_CHIPS = [
+  { key: 'rig', label: 'PC Gaming' },
+  { key: 'rank', label: 'Rank Challenge' },
+  { key: 'fps', label: '144 FPS' },
+];
+
+/*
+ * Độ nghiêng của đồ treo quanh khung.
+ * Đồ vật thật không bao giờ nằm thẳng tắp — mỗi món lệch một góc khác nhau là
+ * chi tiết chống lại cảm giác "do máy xếp".
+ */
+export const TRINKETS = {
+  LEFT_TILT: -4,
+  RIGHT_TILT: 3,
+};
+
+/*
+ * Ảnh PNG trong public/.
+ *
+ * Frame chỉ dùng ba món cỡ lớn (DEN_ONG_SAO, MAT_TRANG, MAY_BAY) làm đồ treo
+ * trang trí. Các icon còn lại giữ ở đây để dùng lại khi cần — nhưng ở cỡ nhãn
+ * dưới 20px chúng nhoè thành đốm màu, chỗ đó nên dùng <Glyph> vẽ nét.
+ */
 export const ICONS = {
+  // Đang dùng
+  DEN_ONG_SAO: '/icon_den_ong_sao.png',
+  MAT_TRANG: '/icon_mat_trang.png',
+  MAY_BAY: '/icon_may_bay.png',
+  // Có sẵn, chưa dùng
+  DEN_LONG: '/icon_den_long.png',
+  DRAGON: '/icon_dragon_chibi.png',
   CHAT: '/icon_chat.png',
   DONATE: '/icon_donate.png',
   GAMEPAD: '/icon_gamepad_final.png',
   HEADPHONE: '/icon_headphone.png',
   KEYBOARD: '/icon_keyboard.png',
   LIVE: '/icon_live.png',
-  // Icon trang trí treo quanh khung live
-  DEN_ONG_SAO: '/icon_den_ong_sao.png',
-  DEN_LONG: '/icon_den_long.png',
-  DRAGON: '/icon_dragon_chibi.png',
-  MAY_BAY: '/icon_may_bay.png',
-  MAT_TRANG: '/icon_mat_trang.png',
-};
-
-// Tag hiển thị dưới bottom bar, mỗi tag kèm một icon neon
-export const TECH_TAGS = [
-  { icon: ICONS.GAMEPAD, label: 'PC Gaming' },
-  { icon: ICONS.KEYBOARD, label: 'Rank Challenge' },
-  { icon: ICONS.HEADPHONE, label: '144FPS' },
-];
-
-// Nhãn trên tab gắn vào cạnh dưới khung live.
-// Để chung chung vì stream nhiều game khác nhau, không cố định một tên game.
-export const STAGE_TAG = 'GAME ON';
-
-// Câu thoại của mascot ở bottom bar
-export const MASCOT_LINE = 'vào game thôi anh em ơi!';
-
-// Số người xem hiển thị trong chatbox
-export const VIEWER_COUNT = 128;
-
-// Badge của người chat
-export const CHAT_BADGES = {
-  MOD: 'MOD',
-  VIP: 'VIP',
-  SUB: 'SUB',
+  TROPHY: '/icon_trophy.png',
+  GIFT: '/icon_gift.png',
+  BELL: '/icon_bell.png',
+  MIC: '/icon_mic.png',
+  WEBCAM: '/icon_webcam.png',
 };
